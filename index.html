@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}
+<h1>Assignment operations</h1><p class="muted">Monitor routing, intervene when needed, and recover unsuccessful offers.</p>
+<section><h2>Create a task</h2><form method="post" action="/tasks" class="grid"><div><label for="title">Task title</label><input id="title" name="title" required maxlength="200"></div><div><label for="area">Expertise</label><select id="area" name="area">{% for a in areas %}<option>{{a}}</option>{% endfor %}</select></div><div><label for="priority">Priority</label><select id="priority" name="priority"><option>Normal</option><option>High</option></select></div><div><label for="scenario">Demo routing mode</label>{% include "scenario.html" %}</div><button>Create & route</button></form></section>
+<section><h2>Task queue</h2><p class="muted">High priority first · refreshes every 2 seconds · <a href="/">Refresh now</a></p><div hx-get="/board" hx-trigger="every 2s" hx-swap="innerHTML" class="scroll">{% include "board.html" %}</div></section>
+{% endblock %}
